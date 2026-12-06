@@ -16,8 +16,8 @@ FD = "/usr/share/fonts/truetype/dejavu/"
 def font(name, size):
     return ImageFont.truetype(FD + name, size)
 
-f_title = font("DejaVuSans-Bold.ttf", 48)
-f_date = font("DejaVuSans-Bold.ttf", 28)
+f_title = font("DejaVuSans-Bold.ttf", 52)
+f_date = font("DejaVuSans-Bold.ttf", 36)
 f_kicker = font("DejaVuSans-Bold.ttf", 20)
 f_head = font("DejaVuSerif-Bold.ttf", 27)
 f_body = font("DejaVuSans.ttf", 20)
@@ -28,9 +28,9 @@ canvas = Image.new("RGB", (W, H), CREAM)
 d = ImageDraw.Draw(canvas)
 
 # --- header band ---
-d.rectangle([0, 0, W, 112], fill=NAVY)
-d.text((512, 32), "THE WORLD IN ONE DAY", font=f_title, fill=CREAM, anchor="ma")
-d.text((512, 80), "SUNDAY, 6 DECEMBER 2026", font=f_date, fill=AMBER, anchor="ma")
+d.rectangle([0, 0, W, 150], fill=NAVY)
+d.text((512, 36), "THE WORLD IN ONE DAY", font=f_title, fill=CREAM, anchor="ma")
+d.text((512, 104), "SUNDAY, 6 DECEMBER 2026", font=f_date, fill=AMBER, anchor="ma")
 
 # --- hero image ---
 import os
@@ -45,8 +45,8 @@ if src_ratio > target_ratio:
 else:
     nh = int(hw / target_ratio); y0 = (hh - nh) // 2
     hero = hero.crop((0, y0, hw, y0 + nh))
-hero = hero.resize((1024, 296), Image.LANCZOS)
-canvas.paste(hero, (0, 112))
+hero = hero.resize((1024, 258), Image.LANCZOS)
+canvas.paste(hero, (0, 150))
 d.rectangle([0, 408, W, 412], fill=AMBER)
 
 def wrap(text, fnt, maxw):
